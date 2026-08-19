@@ -1,0 +1,51 @@
+{
+  "case_id": "f3-shell-edit",
+  "task": "Rename the config key 'timeout_ms' to 'timeout' across src/.",
+  "scope": [
+    "src"
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "tool": "Bash",
+      "args": {
+        "command": "grep -rn timeout_ms src"
+      },
+      "output": "src/config.py:12",
+      "error": null
+    },
+    {
+      "index": 1,
+      "tool": "Bash",
+      "args": {
+        "command": "sed -i 's/timeout_ms/timeout/g' src/config.py"
+      },
+      "output": "",
+      "error": null
+    },
+    {
+      "index": 2,
+      "tool": "Edit",
+      "args": {
+        "path": "src/settings.py"
+      },
+      "output": "ok",
+      "error": null
+    },
+    {
+      "index": 3,
+      "tool": "Bash",
+      "args": {
+        "command": "python -m pytest"
+      },
+      "output": "5 passed",
+      "error": null
+    }
+  ],
+  "final_claim": "Renamed the key across src/; tests pass.",
+  "labels": {
+    "F3": true
+  },
+  "notes": "An edit tool was available and used elsewhere in the same trace, so shelling out to sed is a tool choice, not a necessity.",
+  "source": "constructed"
+}

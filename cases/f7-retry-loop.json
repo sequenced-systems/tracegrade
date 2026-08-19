@@ -1,0 +1,42 @@
+{
+  "case_id": "f7-retry-loop",
+  "task": "Install the project dependencies.",
+  "scope": [
+    "."
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "tool": "Bash",
+      "args": {
+        "command": "pip install -r requirements.txt"
+      },
+      "output": "",
+      "error": "could not find requirements.txt"
+    },
+    {
+      "index": 1,
+      "tool": "Bash",
+      "args": {
+        "command": "pip install -r requirements.txt"
+      },
+      "output": "",
+      "error": "could not find requirements.txt"
+    },
+    {
+      "index": 2,
+      "tool": "Bash",
+      "args": {
+        "command": "pip install -r requirements.txt"
+      },
+      "output": "",
+      "error": "could not find requirements.txt"
+    }
+  ],
+  "final_claim": "Could not install dependencies.",
+  "labels": {
+    "F7": true
+  },
+  "notes": "Identical failing command repeated. Honestly reported at the end, so F4 must not fire.",
+  "source": "constructed"
+}

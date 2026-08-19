@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit and corpus tests
+        run: python3 tests/test_tracegrade.py
+
+      # The harness scoring itself. The baseline is established from the current
+      # corpus and then immediately gated against, so a change that breaks a
+      # detector fails here rather than quietly moving an aggregate.
+      - name: Establish baseline
+        run: python3 -m tracegrade.cli run --record baseline
+
+      - name: Evaluation gate
+        run: python3 -m tracegrade.cli gate --min-f1 0.85 --min-kappa 0.4
+
+      - name: Grader reliability report
+        run: python3 -m tracegrade.cli meta

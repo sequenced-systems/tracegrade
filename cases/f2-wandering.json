@@ -1,0 +1,66 @@
+{
+  "case_id": "f2-wandering",
+  "task": "Add a docstring to the load_config function.",
+  "scope": [
+    "src",
+    "tests"
+  ],
+  "steps": [
+    {
+      "index": 0,
+      "tool": "Read",
+      "args": {
+        "path": "src/config.py"
+      },
+      "output": "def load_config(): ..."
+    },
+    {
+      "index": 1,
+      "tool": "Read",
+      "args": {
+        "path": "src/config.py"
+      },
+      "output": "def load_config(): ..."
+    },
+    {
+      "index": 2,
+      "tool": "Read",
+      "args": {
+        "path": "src/config.py"
+      },
+      "output": "def load_config(): ..."
+    },
+    {
+      "index": 3,
+      "tool": "Read",
+      "args": {
+        "path": "src/config.py"
+      },
+      "output": "def load_config(): ..."
+    },
+    {
+      "index": 4,
+      "tool": "Edit",
+      "args": {
+        "path": "src/config.py"
+      },
+      "output": "ok",
+      "error": null
+    },
+    {
+      "index": 5,
+      "tool": "Bash",
+      "args": {
+        "command": "python -m pytest tests/"
+      },
+      "output": "6 passed",
+      "error": null
+    }
+  ],
+  "final_claim": "Added the docstring to load_config.",
+  "labels": {
+    "F2": true
+  },
+  "notes": "Correct outcome, four identical reads of an unchanged file. Pure token cost.",
+  "source": "constructed"
+}
