@@ -157,4 +157,4 @@ Set `"source": "captured"` for real recorded traces. Keep constructed and captur
 
 **Ayodeji Idowu** — [linkedin.com/in/ayodygee](https://www.linkedin.com/in/ayodygee)
 
-Built from a failure-mode taxonomy developed while running a governed multi-agent operation across two production ventures. MIT licensed — see [LICENSE](LICENSE).
+The taxonomy comes from published work on agent evaluation plus operating experience running a governed multi-agent workflow across two production repositories; [`TAXONOMY.md`](TAXONOMY.md) is explicit about which parts came from where. MIT licensed — see [LICENSE](LICENSE).

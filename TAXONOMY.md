@@ -106,9 +106,24 @@ The agent cites a file, test result, or command output that never appeared in an
 
 ## Provenance
 
-The taxonomy was derived from operating incidents recorded while running a
-governed multi-agent workflow across two production repositories, then narrowed
-to the modes that are observable from a trace alone. Modes that required knowing
-what the operator intended, or what the code should have done, were dropped —
-they are real failures, but they cannot be labelled consistently, and an
-unreliable label is worse than an absent one.
+Two inputs shaped this list.
+
+The first is the failure classes that recur in published work on agent
+evaluation — poor planning, incorrect tool use, state corruption, failure to
+recover, and success claimed without verification appear across most treatments
+of the subject.
+
+The second is operating experience: running a governed multi-agent workflow
+across two production repositories, where several of these modes were expensive
+enough to become standing operating rules. F4, F7 and F8 in particular are here
+because they cost real time, not because a paper listed them.
+
+It is not a systematic derivation from a labelled incident corpus, and it should
+not be cited as one. It is a working taxonomy, narrowed to the modes observable
+from a trace alone. Modes requiring knowledge of what the operator intended, or
+what the code should have done, were dropped — they are real failures, but they
+cannot be labelled consistently, and an unreliable label is worse than an absent
+one.
+
+If you use this on your own traces, expect to add modes. A taxonomy that never
+grows is one nobody is really applying.
