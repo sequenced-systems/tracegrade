@@ -1,5 +1,9 @@
 # tracegrade
 
+[![ci](https://github.com/sequenced-systems/tracegrade/actions/workflows/ci.yml/badge.svg)](https://github.com/sequenced-systems/tracegrade/actions/workflows/ci.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 **Trajectory-level evaluation for coding agents.** Scores how an agent *worked*, not just whether its final answer was right — then scores the grader too, because a task score from an unreliable judge is a number nobody can defend.
 
 Zero dependencies. Standard library only. Runs offline.
